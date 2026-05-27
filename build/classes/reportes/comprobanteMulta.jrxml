@@ -1,0 +1,173 @@
+<!-- Created with Jaspersoft Studio version 7.0.6.final using JasperReports Library version 7.0.6-5d2a603fdc6b3db8f842a83383e594f41891534d  -->
+<jasperReport name="comprobanteMulta" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="9ea548b5-af6b-48c1-b3af-b1edf2d4db19">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="SQLitePrestamos"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w1" value="633"/>
+	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w2" value="353"/>
+	<parameter name="ID_MULTA" class="java.lang.Integer"/>
+	<query language="sql"><![CDATA[SELECT
+m.ID_multa AS ID_multa,
+m.tipo_multa,
+m.descripcion,
+m.valor_multa,
+m.estado_multa,
+
+u.nombre,
+u.documento,
+
+e.nombre_equipo,
+
+ei.codigo
+
+FROM Multa m
+
+INNER JOIN Prestamo p
+ON p.ID_prestamo = m.ID_prestamo
+
+INNER JOIN Registro_usuarios u
+ON u.id_registroUsuario = p.ID_registroUsuario
+
+INNER JOIN Equipo e
+ON e.ID_equipo = p.ID_equipo
+
+INNER JOIN Equipo_individual ei
+ON ei.ID_equipoIndividual = p.ID_equipoIndividual
+
+WHERE m.ID_multa = $P{ID_MULTA}]]></query>
+	<field name="ID_multa" class="java.lang.Object">
+		<property name="com.jaspersoft.studio.field.name" value="ID_multa"/>
+		<property name="com.jaspersoft.studio.field.label" value="ID_multa"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="Multa"/>
+	</field>
+	<field name="tipo_multa" class="java.lang.Object">
+		<property name="com.jaspersoft.studio.field.name" value="tipo_multa"/>
+		<property name="com.jaspersoft.studio.field.label" value="tipo_multa"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="Multa"/>
+	</field>
+	<field name="descripcion" class="java.lang.Object">
+		<property name="com.jaspersoft.studio.field.name" value="descripcion"/>
+		<property name="com.jaspersoft.studio.field.label" value="descripcion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="Multa"/>
+	</field>
+	<field name="valor_multa" class="java.lang.Object">
+		<property name="com.jaspersoft.studio.field.name" value="valor_multa"/>
+		<property name="com.jaspersoft.studio.field.label" value="valor_multa"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="Multa"/>
+	</field>
+	<field name="estado_multa" class="java.lang.Object">
+		<property name="com.jaspersoft.studio.field.name" value="estado_multa"/>
+		<property name="com.jaspersoft.studio.field.label" value="estado_multa"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="Multa"/>
+	</field>
+	<field name="nombre" class="java.lang.Object">
+		<property name="com.jaspersoft.studio.field.name" value="nombre"/>
+		<property name="com.jaspersoft.studio.field.label" value="nombre"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="Registro_usuarios"/>
+	</field>
+	<field name="documento" class="java.lang.Object">
+		<property name="com.jaspersoft.studio.field.name" value="documento"/>
+		<property name="com.jaspersoft.studio.field.label" value="documento"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="Registro_usuarios"/>
+	</field>
+	<field name="nombre_equipo" class="java.lang.Object">
+		<property name="com.jaspersoft.studio.field.name" value="nombre_equipo"/>
+		<property name="com.jaspersoft.studio.field.label" value="nombre_equipo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="Equipo"/>
+	</field>
+	<field name="codigo" class="java.lang.Object">
+		<property name="com.jaspersoft.studio.field.name" value="codigo"/>
+		<property name="com.jaspersoft.studio.field.label" value="codigo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="Equipo_individual"/>
+	</field>
+	<background splitType="Stretch"/>
+	<title height="75" splitType="Stretch">
+		<element kind="rectangle" uuid="e763f727-e924-45f7-9ba7-162edc1abdda" mode="Opaque" x="-20" y="-20" width="595" height="90" backcolor="#060340"/>
+		<element kind="staticText" uuid="c81481c2-27f9-42a3-965c-74c5bc401b30" x="160" y="10" width="240" height="30" forecolor="#FCFCFC" fontSize="20.0" hTextAlign="Center">
+			<paragraph lineSpacingSize="1.0"/>
+			<text><![CDATA[COMPROBANTE MULTA]]></text>
+			<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+		</element>
+		<element kind="textField" uuid="d484cabd-06fc-482e-a688-59d051fffc6a" x="470" y="50" width="100" height="20" forecolor="#FCF5F5" backcolor="#FFFCFC" pattern="MMMMM dd, yyyy">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+		<element kind="staticText" uuid="c8590c38-010d-46f9-a8dd-f849275694a5" x="430" y="50" width="40" height="20" forecolor="#FCF5F5">
+			<text><![CDATA[Fecha]]></text>
+		</element>
+		<element kind="staticText" uuid="17bbd6d5-c730-40da-8d43-f1e71958447e" x="0" y="50" width="100" height="21" forecolor="#FCFAFA">
+			<text><![CDATA[Comprobante N°:]]></text>
+		</element>
+		<element kind="textField" uuid="d9febfc2-4e02-4151-b7e9-2512827ae1df" x="90" y="50" width="180" height="20" forecolor="#FFFFFF">
+			<expression><![CDATA[$F{ID_multa}]]></expression>
+		</element>
+	</title>
+	<pageHeader height="85" splitType="Stretch">
+		<element kind="staticText" uuid="17e2cdc7-e4b3-4b0e-8345-3fc69c5bf0ab" x="45" y="9" width="464" height="41" fontSize="13.0" hTextAlign="Center">
+			<text><![CDATA[El siguiente comprobante ha sido generado por incumplimiento en el tiempo de entrega o por daños ocasionados al equipo prestado.]]></text>
+		</element>
+		<element kind="staticText" uuid="3cd3306a-97dc-490e-bbc3-ccdcbc450519" x="-17" y="50" width="595" height="30" fontSize="18.0">
+			<text><![CDATA[____________________________________________________________]]></text>
+		</element>
+	</pageHeader>
+	<columnHeader height="13" splitType="Stretch"/>
+	<detail>
+		<band height="110" splitType="Stretch">
+			<element kind="textField" uuid="f6dceb09-afd1-43a1-8064-ffc33e2700b5" x="130" y="10" width="100" height="30">
+				<expression><![CDATA[$F{nombre}]]></expression>
+			</element>
+			<element kind="textField" uuid="2ea0b677-bcc5-4173-bfca-9ce88dcce772" x="130" y="40" width="100" height="30">
+				<expression><![CDATA[$F{documento}]]></expression>
+			</element>
+			<element kind="textField" uuid="bfe53b66-63e1-4881-8712-ed43f566ea2a" x="130" y="70" width="100" height="30">
+				<expression><![CDATA[$F{nombre_equipo}]]></expression>
+			</element>
+			<element kind="textField" uuid="99857ec1-17dd-4f31-bacc-41537218bcd5" x="410" y="70" width="100" height="30">
+				<expression><![CDATA[$F{codigo}]]></expression>
+			</element>
+			<element kind="textField" uuid="07acdd0a-7c75-434b-9b52-4db74be95e78" x="410" y="40" width="100" height="30">
+				<expression><![CDATA[$F{tipo_multa}]]></expression>
+			</element>
+			<element kind="textField" uuid="e473e6c9-d5cf-4038-9d08-5d98f34d1c9e" x="410" y="10" width="100" height="30">
+				<expression><![CDATA[$F{valor_multa}]]></expression>
+			</element>
+			<element kind="staticText" uuid="d4c59815-7f1f-4211-b96a-c7bc843a5166" x="30" y="10" width="100" height="30">
+				<text><![CDATA[Nombre:]]></text>
+			</element>
+			<element kind="staticText" uuid="9bb1d8e3-d901-455c-9069-c3262c5c55ae" x="30" y="40" width="100" height="30">
+				<text><![CDATA[Documento:]]></text>
+			</element>
+			<element kind="staticText" uuid="e41e29fa-4dbb-4ca6-bd18-b4826c07a484" x="30" y="70" width="100" height="30">
+				<text><![CDATA[Nombre equipo:]]></text>
+			</element>
+			<element kind="staticText" uuid="6be1a9b1-c4d5-466b-97e3-e05fe3c556b4" x="310" y="70" width="100" height="30">
+				<text><![CDATA[Codigo:]]></text>
+			</element>
+			<element kind="staticText" uuid="2fd16d73-2c2f-4cc0-a83d-5b873a50af68" x="310" y="40" width="100" height="30">
+				<text><![CDATA[Tipo multa:]]></text>
+			</element>
+			<element kind="staticText" uuid="d3c9e81f-7ec3-4b67-ad1e-13a04f27c95d" x="310" y="10" width="100" height="30">
+				<text><![CDATA[Valor multa:]]></text>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="171" splitType="Stretch">
+		<element kind="image" uuid="9f7776d3-0d52-4512-909e-afcc665743be" x="352" y="70" width="147" height="72">
+			<expression><![CDATA["C:/Users/Dylan/Downloads/Signature Generated with Docusign.png"]]></expression>
+		</element>
+		<element kind="staticText" uuid="4e826c53-0ef0-4876-8c36-b211684f11b9" x="340" y="110" width="170" height="30" fontSize="20.0">
+			<text><![CDATA[______________]]></text>
+		</element>
+		<element kind="staticText" uuid="aebf3ca0-a0cf-4b1b-b4d4-2edb6d920383" x="340" y="140" width="180" height="30" fontSize="12.0">
+			<text><![CDATA[FIRMA ADMINISTRADOR TI]]></text>
+		</element>
+		<element kind="staticText" uuid="334ad7af-0069-4f96-94b7-421413d4c08b" x="-20" y="2" width="595" height="30" fontSize="18.0">
+			<text><![CDATA[____________________________________________________________]]></text>
+		</element>
+	</columnFooter>
+	<pageFooter height="65" splitType="Stretch">
+		<element kind="rectangle" uuid="aecebdf8-9f68-4bbd-abbf-121340374665" mode="Opaque" x="-20" y="0" width="595" height="60" backcolor="#060340"/>
+		<element kind="staticText" uuid="a7186e3b-cc3c-4a6a-a26a-864bdafc2865" x="23" y="15" width="514" height="30" forecolor="#FFFCFC" fontSize="13.0" hTextAlign="Center">
+			<text><![CDATA[Cualquier inquietud, comunicarse con un responsable del area de tecnologia.]]></text>
+		</element>
+	</pageFooter>
+	<summary splitType="Stretch"/>
+</jasperReport>
